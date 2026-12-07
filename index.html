@@ -1,1 +1,983 @@
 Hello zhe world
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="上架所是給小品牌的上架工作台。整理一次商品資料，取得商品頁、Instagram 和 LINE 的繁體中文文案草稿。">
+  <title>上架所｜小品牌的上架工作台</title>
+  <style>
+:root {
+  color-scheme: light;
+  --canvas: #f7f8f2;
+  --white: #fff;
+  --ink: #182d23;
+  --muted: #526359;
+  --green: #24543e;
+  --green-deep: #1a3d2e;
+  --line: #dfe6dc;
+  --pale: #edf3e9;
+  --surface: #f5f7f2;
+  --focus: #2d6a4f;
+  --shadow: 0 12px 34px rgb(23 53 38 / 6%);
+  font-family: Inter, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button, input, textarea, select { color: inherit; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: #cce0cd; color: var(--ink); }
+h1, h2, h3, p { margin: 0; }
+section[id] { scroll-margin-top: 88px; }
+
+.shell { width: min(1224px, calc(100% - 96px)); margin-inline: auto; }
+.skip { position: fixed; z-index: 20; top: 8px; left: 10px; padding: 10px 14px; border-radius: 7px; background: var(--white); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+.site-header { position: sticky; z-index: 5; top: 0; background: #fcfdf9; border-bottom: 1px solid #e6ebe2; }
+.header-inner { min-height: 73px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.brand { display: inline-flex; justify-self: start; align-items: center; gap: 11px; font-size: 20px; font-weight: 800; line-height: 1.07; letter-spacing: .045em; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: #f1f7eb; background: var(--green-deep); }
+.brand-mark .icon { font-size: 21px; }
+.brand-en { display: block; margin-top: 5px; font-size: 8px; font-weight: 750; letter-spacing: .15em; color: #506359; }
+.navigation { display: flex; align-items: center; gap: 35px; color: #394f43; font-size: 14px; font-weight: 650; }
+.navigation a, .text-link { padding-block: 10px; }
+.navigation a:hover, .text-link:hover, .site-footer a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
+.header-cta { justify-self: end; }
+
+.button { display: inline-flex; min-height: 42px; justify-content: center; align-items: center; gap: 9px; padding: 9px 16px; border: 1px solid transparent; border-radius: 9px; font-size: 13px; line-height: 1.3; font-weight: 750; transition: background-color .16s, border-color .16s, box-shadow .16s; }
+.button-dark, .button-primary { color: #fff; background: var(--green-deep); }
+.button-dark:hover, .button-primary:hover { background: #326449; }
+.button-outline { border-color: #d9e3d8; background: var(--white); color: var(--green-deep); }
+.button-outline:hover { background: #eef4ea; border-color: #adbfac; }
+.button-copy { background: #e9f1e7; color: var(--green-deep); border-color: #dee9dc; }
+.button-copy:hover { background: #dcebd9; }
+.text-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 750; color: var(--green-deep); }
+.button-arrow { font-size: 18px; line-height: 1; margin-left: 5px; }
+.spark { font-size: 1.12em; line-height: 1; color: #c9e2b7; }
+
+.hero { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); gap: clamp(26px, 4.25vw, 64px); align-items: center; padding-block: 55px 58px; }
+.hero-copy { padding-block: 6px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; color: #346048; margin-bottom: 19px; font-size: 13px; font-weight: 750; letter-spacing: .085em; }
+.eyebrow i { width: 20px; height: 1px; background: #66836b; }
+.hero h1 { font-size: clamp(38px, 4.65vw, 68px); line-height: 1.18; font-weight: 850; letter-spacing: -.052em; }
+.hero h1 span { color: var(--green); }
+.hero-description { max-width: 410px; color: var(--muted); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.83; margin-top: 19px; text-wrap: pretty; }
+.hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 24px; }
+.hero-actions .button { min-height: 49px; padding-inline: 17px; font-size: 15px; box-shadow: 0 5px 13px rgb(17 49 32 / 12%); }
+.hero-note { margin-top: 15px; display: flex; gap: 7px; align-items: center; color: #51655a; font-size: 12px; }
+.note-check { display: grid; place-items: center; border-radius: 50%; background: #e3eddf; color: #285e3e; width: 17px; height: 17px; font-size: 11px; font-weight: 800; }
+.hero-visual { position: relative; overflow: hidden; align-self: stretch; min-height: 354px; isolation: isolate; border-radius: 23px; background: #a2b399; box-shadow: 0 15px 32px rgb(35 57 36 / 13%); }
+.hero-photo { position: absolute; z-index: -1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+.image-label { position: absolute; top: 18px; right: 18px; display: flex; gap: 7px; align-items: center; padding: 6px 10px; border-radius: 20px; background: #f8fbf2; color: #283d2f; font-size: 11px; font-weight: 750; }
+.image-label i { width: 6px; height: 6px; border-radius: 50%; background: #56795b; }
+.image-caption { position: absolute; left: 19px; bottom: 19px; max-width: calc(100% - 38px); display: flex; gap: 10px; align-items: center; padding: 11px 13px 11px 11px; border: 1px solid #fcfff4; border-radius: 13px; background: #fbfcf4; box-shadow: 0 6px 24px rgb(20 38 23 / 13%); text-align: left; }
+.image-caption:hover { background: #eef5e7; }
+.image-caption:focus-visible { outline-color: #fbfcf4; }
+.caption-icon, .panel-icon { display: inline-grid; flex-shrink: 0; place-items: center; color: var(--green); border-radius: 9px; background: #eaf1e6; width: 33px; height: 33px; }
+.caption-label { display: block; color: #506459; margin-bottom: 3px; font-size: 10px; font-weight: 650; }
+.image-caption strong { display: block; font-size: 13px; line-height: 1.35; }
+.caption-arrow { color: #46644e; margin-left: 4px; }
+
+.studio-section { padding-block: 39px 32px; background: #eef2eb; border-block: 1px solid #e1e8de; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 21px; }
+.section-heading h2 { font-size: clamp(26px, 2.55vw, 36px); line-height: 1.2; font-weight: 850; letter-spacing: -.035em; }
+.section-heading p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-top: 8px; }
+.section-heading .button { flex-shrink: 0; }
+.studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.panel { display: flex; flex-direction: column; min-width: 0; margin: 0; border-radius: 16px; background: var(--white); border: 1px solid #dbe4d9; box-shadow: var(--shadow); }
+.panel-header { min-height: 65px; display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid #e7ece5; }
+.panel-header h3 { font-size: 17px; font-weight: 800; line-height: 1.25; }
+#preview-title, .field :is(input, textarea) { scroll-margin-top: 112px; }
+.plain-button { color: #506459; background: transparent; border: 0; padding: 8px 6px; font-size: 13px; font-weight: 650; border-radius: 6px; }
+.plain-button:hover { background: #eef3ed; color: var(--green-deep); }
+.panel-header .plain-button, .output-state { margin-left: auto; }
+.output-state { border-radius: 20px; background: #e9f1e6; color: #30553e; font-size: 11px; line-height: 1.25; padding: 5px 9px; font-weight: 700; text-align: center; }
+.output-state[data-state="stale"] { background: #fff0d3; color: #714715; }
+.form-body, .preview-body { padding: 17px 20px 19px; }
+.form-body { display: flex; flex-direction: column; gap: 14px; }
+.field-grid { display: grid; grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr); gap: 13px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, legend { color: #2b4034; font-size: 13px; line-height: 1.4; font-weight: 800; }
+.field label span, legend span { color: #88502c; }
+.field :is(input, select, textarea) { min-width: 0; width: 100%; min-height: 42px; border: 1px solid #dbe4d9; border-radius: 8px; padding: 9px 11px; background: #fcfdfa; font-size: 13px; line-height: 1.55; }
+.field textarea { resize: vertical; min-height: 82px; }
+.field :is(input, select, textarea):focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.field :is(input, textarea)::placeholder { color: #65776b; }
+.field [aria-invalid="true"], .choices:has([aria-invalid="true"]) label span { border-color: #ab503f; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+.choice span { display: flex; min-height: 39px; gap: 6px; align-items: center; padding: 6px 10px; border: 1px solid #e0e7de; border-radius: 7px; color: #405548; background: #fcfdfa; font-size: 12px; line-height: 1.3; font-weight: 700; }
+.choice input:hover + span { background: #f0f5ed; }
+.choice input:checked + span { background: #e9f2e6; border-color: #a8c1a6; color: #214d35; }
+.choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.input-message { color: #8d392c; font-size: 13px; font-weight: 700; }
+.submit-button { position: relative; min-height: 44px; width: 100%; justify-content: center; }
+.submit-button .button-arrow { position: absolute; right: 13px; }
+
+.preview-body { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.draft-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 3px; width: fit-content; max-width: 100%; border-radius: 9px; background: #eff3ed; }
+.draft-tabs button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; border: 1px solid transparent; border-radius: 7px; color: #4a5e51; background: transparent; padding: 6px 11px; font-size: 12px; font-weight: 750; }
+.draft-tabs button:hover { color: var(--green-deep); background: #e6eee2; }
+.draft-tabs button[aria-selected="true"] { border-color: #e0e7dd; background: var(--white); color: #224531; box-shadow: 0 1px 3px rgb(28 51 36 / 9%); }
+.draft-result { flex: 1; display: flex; min-height: 215px; border: 1px solid #e2e9df; border-radius: 10px; overflow: clip; background: #fbfcf8; }
+.draft-text { display: block; flex: 1; width: 100%; min-height: 215px; padding: 15px 16px; border: 0; background: transparent; resize: vertical; color: #263e30; line-height: 1.8; font-size: 14px; overflow-wrap: anywhere; }
+.draft-text:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+.empty-preview { flex: 1; min-height: 263px; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; padding: 16px; border: 1px dashed #c9d8c8; border-radius: 10px; color: #3c5546; background: #f8faf6; }
+.empty-preview p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.preview-footer { display: flex; justify-content: end; align-items: center; gap: 7px; flex-wrap: wrap; }
+.preview-footer .button { min-height: 39px; padding-inline: 10px; font-size: 12px; }
+.draft-count { margin-right: auto; color: #52685a; font-size: 12px; }
+.studio-note { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: #52685a; font-size: 12px; line-height: 1.55; }
+
+.examples-section { padding-block: 55px 58px; }
+.examples-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.example-card { display: flex; align-items: center; min-width: 0; text-align: left; gap: 12px; background: var(--white); border: 1px solid var(--line); padding: 15px; border-radius: 13px; transition: background-color .16s, border-color .16s; }
+.example-card:hover { background: #f1f6ee; border-color: #a9bda8; }
+.example-icon { width: 42px; height: 42px; display: grid; flex-shrink: 0; place-items: center; border-radius: 9px; font-size: 21px; }
+.example-candle { background: #e5eee0; color: #2d543d; }
+.example-coffee { background: #f2e8d9; color: #6c4d30; }
+.example-ceramic { background: #e7eced; color: #3a5960; }
+.example-card small, .example-card strong { display: block; overflow-wrap: anywhere; }
+.example-card small { color: var(--muted); margin-bottom: 4px; font-size: 11px; }
+.example-card strong { font-size: 15px; }
+.example-arrow { margin-left: auto; color: var(--green); font-size: 18px; }
+
+.pricing-section { padding-block: 46px 52px; background: #edf2ea; border-block: 1px solid #e1e8de; }
+.pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+.price-card { display: flex; flex-direction: column; align-items: start; padding: clamp(18px, 3vw, 32px); border: 1px solid #dbe6d9; border-radius: 15px; background: var(--white); }
+.price-pro { background: #f5faee; border-color: #a5bfa1; }
+.price-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.price-heading > span { padding: 3px 8px; background: #dfecda; color: #30583e; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.price-card h3 { font-size: 18px; }
+.price { margin-top: 10px; font-size: 16px; color: #315941; font-weight: 750; }
+.price strong { font-size: 38px; margin-left: 5px; letter-spacing: -.06em; }
+.price > span { font-size: 13px; color: #506357; margin-left: 5px; }
+.price-card ul { list-style: none; display: grid; gap: 8px; padding: 0; margin: 16px 0 24px; color: #42594a; font-size: 14px; }
+.price-card li::before { content: '✓'; color: #346b49; margin-right: 8px; font-weight: 800; }
+.price-card .button { margin-top: auto; }
+.site-footer { padding-block: 21px; background: #fcfdf9; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 12px; color: var(--muted); }
+.site-footer .brand { color: var(--ink); }
+
+.pro-dialog { width: min(480px, calc(100% - 30px)); padding: 23px; border: 1px solid var(--line); border-radius: 16px; background: #fcfdf9; color: var(--ink); box-shadow: 0 20px 60px rgb(20 45 31 / 21%); }
+.pro-dialog::backdrop { background: rgb(17 38 26 / 55%); }
+.dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dialog-heading .plain-button { min-width: 42px; min-height: 42px; }
+.pro-dialog p, .pro-dialog dd { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.pro-dialog dl { margin-block: 18px; }
+.pro-dialog dt { font-weight: 750; }
+.pro-dialog dd { margin: 3px 0 12px; }
+.toast { position: fixed; z-index: 7; right: 22px; bottom: 20px; max-width: min(380px, calc(100% - 44px)); border-radius: 10px; background: var(--green-deep); color: var(--white); font-size: 13px; line-height: 1.5; box-shadow: 0 9px 23px rgb(23 53 38 / 20%); }
+.toast:not(:empty) { padding: 11px 14px; }
+.noscript { padding: 14px 24px; text-align: center; color: #672f1f; background: #fdf1e1; }
+
+.icon { position: relative; display: inline-block; width: 1em; height: 1em; vertical-align: -.1em; flex: 0 0 auto; font-size: 15px; line-height: 1; }
+.icon::before, .icon::after { position: absolute; content: ''; }
+.bag::before, .shop-icon::before { inset: 34% 14% 8%; border: 1.5px solid currentColor; border-radius: 2px; }
+.bag::after, .shop-icon::after { inset: 12% 34% 49%; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.paper::before { inset: 9% 19%; border: 1.4px solid currentColor; border-radius: 2px; }
+.paper::after { top: 36%; left: 35%; width: 30%; height: 1px; background: currentColor; box-shadow: 0 3px currentColor; }
+.camera::before { inset: 8%; border: 1.4px solid currentColor; border-radius: 4px; }
+.camera::after { inset: 32%; border: 1.3px solid currentColor; border-radius: 50%; }
+.chat::before { inset: 12% 8% 23%; border: 1.4px solid currentColor; border-radius: 5px; }
+.chat::after { left: 31%; bottom: 12%; width: 4px; height: 4px; border: solid currentColor; border-width: 0 0 1.4px 1.4px; transform: skewY(-34deg); }
+.copy::before, .copy::after { border: 1.3px solid currentColor; border-radius: 2px; }
+.copy::before { inset: 9% 27% 28% 10%; }
+.copy::after { inset: 32% 8% 7% 32%; background: #e9f1e7; }
+.download::before { inset: 58% 12% 9%; border: 1.4px solid currentColor; border-top: 0; border-radius: 0 0 2px 2px; }
+.download::after { content: '↓'; inset: -24% 0 auto; text-align: center; font-size: 1.05em; font-weight: 650; }
+.shield::before { inset: 7% 17% 6%; border: 1.3px solid currentColor; border-radius: 2px 2px 5px 5px; }
+.shield::after { content: '✓'; inset: 16% 0 auto; font-size: .63em; text-align: center; font-weight: 800; }
+
+@media (max-width: 1020px) {
+  .shell { width: calc(100% - 64px); }
+  .hero { gap: 27px; padding-block: 47px; }
+  .hero-visual { min-height: 325px; }
+  .panel-header, .form-body, .preview-body { padding-inline: 16px; }
+  .navigation { gap: 22px; }
+}
+
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 38px); }
+  .header-inner { min-height: 64px; grid-template-columns: 1fr auto; }
+  .brand-mark { width: 34px; height: 34px; }
+  .navigation { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 4px; border-top: 1px solid #e8eee5; }
+  .navigation a { flex: 1; text-align: center; font-size: 12px; }
+  .header-cta { grid-column: 2; grid-row: 1; margin-block: 7px; }
+  section[id] { scroll-margin-top: 106px; }
+  .hero { grid-template-columns: 1fr; padding-block: 32px 31px; gap: 24px; }
+  .hero-copy { padding: 0; }
+  .hero h1 { font-size: clamp(35px, 8.75vw, 57px); }
+  .eyebrow { margin-bottom: 13px; }
+  .hero-description { margin-top: 13px; }
+  .hero-actions { margin-top: 17px; gap: 16px; }
+  .hero-note { margin-top: 11px; }
+  .hero-visual { min-height: 0; aspect-ratio: 1.58; border-radius: 16px; }
+  .image-label { top: 11px; right: 11px; }
+  .image-caption { left: 11px; bottom: 11px; }
+  .studio-section { padding-block: 28px 24px; }
+  .section-heading { margin-bottom: 15px; }
+  .studio-grid { grid-template-columns: 1fr; gap: 13px; }
+  .examples-section, .pricing-section { padding-block: 32px; }
+  .examples-grid { grid-template-columns: 1fr; gap: 9px; }
+  .price-card > .button { align-self: stretch; }
+  .footer-inner { flex-wrap: wrap; }
+  .footer-inner > span { order: 1; width: 100%; }
+}
+
+@media (max-width: 440px) {
+  .section-heading p { font-size: 13px; }
+  .workspace-heading { align-items: start; }
+  .workspace-heading .button { padding-inline: 10px; margin-top: 2px; }
+  .pricing-grid, .field-grid { grid-template-columns: 1fr; }
+  .field :is(input, select, textarea) { font-size: 16px; }
+  .hero-actions .button { padding-inline: 13px; }
+  .hero-actions .text-link { font-size: 13px; }
+  .panel-header { min-height: 58px; }
+  .form-body, .preview-body, .panel-header { padding-inline: 13px; }
+  .preview-footer .button { min-height: 42px; }
+  .choice span, .draft-tabs button { min-height: 42px; }
+  .toast { bottom: 14px; right: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#workspace">跳至工作台</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="上架所首頁">
+        <span class="brand-mark" aria-hidden="true"><i class="icon bag"></i></span>
+        <span>上架所<span class="brand-en">LISTING STUDIO</span></span>
+      </a>
+      <nav class="navigation" aria-label="主要導覽">
+        <a href="#workspace">工作台</a>
+        <a href="#examples">文案範例</a>
+        <a href="#pricing">價格方案</a>
+      </nav>
+      <a class="button button-dark header-cta" href="#workspace">免費試用 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><i aria-hidden="true"></i> 給小品牌的上架工作台</p>
+        <h1 id="hero-title">一份商品資料，<br><span>寫好三種文案。</span></h1>
+        <p class="hero-description">填入商品特色，一次完成商品頁、Instagram 和 LINE 的繁中草稿。把時間留給選品和出貨。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#workspace"><span class="spark" aria-hidden="true">✦</span> 開始寫文案 <span class="button-arrow" aria-hidden="true">→</span></a>
+          <a class="text-link" href="#examples">看文案範例 <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="hero-note"><span class="note-check" aria-hidden="true">✓</span> 免登入，直接試寫</p>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-photo" width="192" height="128" alt="暖光中的琥珀色香氛蠟燭，放在砂色石座上" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDACQZGyAbFyQgHiApJyQrNls7NjIyNm9PVEJbhHSKiIF0f32Ro9GxkZrFnX1/tve4xdje6uzqja////7j/9Hl6uH/2wBDAScpKTYwNms7O2vhln+W4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eH/wAARCACAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCtRRRWYC0CilFABQKKBQAtLSUUALRRRQAUUUYoAKKKUDNAxKKk24pVTJzSAYiFjVqOMKM0igL1pDcouQBmkMZNOcbEGB64qJUCoXYFj2FOy0zjHFXUjCgKB0oAzzH5eHlXOegp1pB50hJ+6vJp1zuknI69gKuwRCCHnJPU0wKLROh8xk+UHvU0dzM7NIXVVHGMUsxmdGaT5U7LUMEXmD+6Rzk0gK9FBoqiQpaSloAKWkpaAClpKWgBaKKKACiilxSGJ1p44oApwFACcml3BRSnAFRtzQAjuW+lIq8EmlC5NSRRnOT0oAfaxkHe34Va3hQSTxUQNMkBc5JwopDJbcIxZ8fiaWa4WJeDuY9BVJpGwVBwvpSxIWzhcn1PagLjnuXlAXuewplxISQgG0LxQjeU5YcmpLeMuxkbmgCoaKKKokKWkpaAFopKWgAp1NFLQAtFFFAxaUdCfSkpf4T9KQFZrlycJgD1pA8rDqT9KiSM9RVuOedRgScUm0aKIyGJnlUMGIJA5zT76LZdSBAQucjFTLczdyp/Cl8+QKACMAdxk1HMXysz90inIZhUsd5MpAbDj3FSySuepX8qpvkmrTuRKNjXVwYw/YjNRtMW4AqLJMaDsAKTPHFBmSsFRAc5c/pUtnliwPSmLAfK3HrVm2UInuaBkf2XdISeFqcqBgAYApc0Dk80hmNRRRWhAtFIKWkAtFFFAC0tJS0AApaKKBiinfwn6U0UpPBpAZqs2cDqaed46qw/CmRf65P94VqZx3ptF3M4O3vT1dj61pIV9RUyFeuRU2HzGWFkb7qMfoKjljeNgHUqTzg1vKwPANZmqf8AHwv+5TtYL3BfmCj2FTiMbh6CmQgKoJ9KfuzSILAYYx2pAx7UwcinrgDNICQcDJNRPNzgVDNN2FRq2DnvTsFyrmjNJ3ozVkjqWm5ozSAdS03NGaAHU6mZpc0AOzS5pmaUcnFAD80U4Rn+8v50eWfUfnSHYzY/9cv+8K0xWXkq+R1BqdbyQdQppso0E+gqdM+grNW+I/5Zj86lXUG7RD/vqkOxprn2rM1U/wCkD/cpx1CXHCIP1qnPM877nOTjHAoHaxcU/Kv0FPWnJbSbQeDx607ynH8JpEWANimPITwKbnNMY4oARqF603NGeaYiPbRtp2KKYhNtG2ncUHHrQAm2lC03dRvxQBIIx3NSCFf71V/M9qQyUDLBiA96a6gYwOarM59TVi0AKks3U96AQwkimliO9XPLQ9e/vTWii5y3Trz0pFWMgnDGlDCtB7CN+dxqM6cMEiXgeoqroLMqBhT1ZfWpxp2f+WyfkaeumE/8tkP0FS7DVyuZBjikQGRwAOTV1bCHGWuMgHHAxVmK3ghOEYBvc80aLYerJ1hwBhsYFOCyDHzZpu7HRx+dIzkr8rjnoQRUgQSqFkIKAd6iO0H5vlp88ku4BipOOMDmo/tGRhxjPUimQxQqnoaUL9DVcOAw7N1GOhqWOTawVx39elAiLFFLRirEJRinUYpAN20vl5706igBhiIqNlxVjmkKA9aAKhqeH/Vcde2ad5KH1oEO37rnHpihjWg8E4HNKTkYPIPXimeW39/9KPLf+/8ApSsVcd0OM9PWgE9zkHpgUAN3fP4UeXxjdj8KAuLgYGKAcnuDSCBu0n6U7yW6mQ/kKQXFOCCGAOaadwxhhjvkc0jHA4lJ/wCA1E248Fj+WKQ7g8p3Abhkeg/ShZCfQimjZn1x19KbuQHIGPTinYVyyJl8tlbB56VDkkYHAPYCgDg9h64ppjcjEeOPXvTFcUgHjPXnFChuhY4zTF3JgMOR0z0q5EVZcjFAiKloxRTELRRRQAtFFGKAFooxRQAUUvNJg0DFo5pKMUALRQBS4oAKCWxxz9aMUvNICMxsf4sc9qTyfmJz1GKl5ooAZ5SAEAYzSGAHGCM1JRQBCkZYnPTPOalVAg45p3NJzQAEBhgjIpERUbK8Z7UvNKM5oA//2Q==">
+        <span class="image-label"><i aria-hidden="true"></i> 範例商品</span>
+        <button class="image-caption" type="button" data-example="candle" aria-label="載入晨霧・雪松香氛蠟燭範例">
+          <span class="caption-icon" aria-hidden="true"><i class="icon paper"></i></span>
+          <span><span class="caption-label">商品頁文案</span><strong>晨霧・雪松香氛蠟燭</strong></span>
+          <span class="caption-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="studio-section" id="workspace" aria-labelledby="workspace-title">
+      <div class="shell">
+        <div class="section-heading workspace-heading">
+          <div><h2 id="workspace-title">文案工作台</h2><p>填入商品資訊，選擇語氣與發布渠道。</p></div>
+          <button class="button button-outline" type="button" id="load-sample"><i class="icon paper" aria-hidden="true"></i> 載入範例</button>
+        </div>
+
+        <div class="studio-grid">
+          <form class="panel product-form" id="product-form" novalidate>
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true"><i class="icon bag"></i></span>
+              <h3>商品資料</h3>
+              <button class="plain-button" type="button" id="reset-form">清空</button>
+            </div>
+            <div class="form-body">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="product-name">商品名稱 <span aria-hidden="true">*</span></label>
+                  <input type="text" id="product-name" name="name" maxlength="100" required placeholder="例：晨霧・雪松香氛蠟燭" aria-describedby="input-message">
+                </div>
+                <div class="field">
+                  <label for="category">商品類別</label>
+                  <select id="category" name="category">
+                    <option value="">選擇類別</option>
+                    <option>居家生活</option>
+                    <option>食品飲品</option>
+                    <option>手作工藝</option>
+                    <option>服飾配件</option>
+                    <option>寵物用品</option>
+                    <option>其他</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="features">商品特色 <span aria-hidden="true">*</span></label>
+                <textarea id="features" name="features" rows="3" maxlength="800" required placeholder="每行填一項特色，例如：雪松與白麝香、大豆蠟、120 g" aria-describedby="input-message"></textarea>
+              </div>
+              <fieldset>
+                <legend>文案語氣</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="tone" value="warm" checked><span>溫暖日常</span></label>
+                  <label class="choice"><input type="radio" name="tone" value="clean"><span>俐落專業</span></label>
+                  <label class="choice"><input type="radio" name="tone" value="sales"><span>活動促銷</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>發布渠道 <span aria-hidden="true">*</span></legend>
+                <div class="choices" aria-describedby="input-message">
+                  <label class="choice"><input type="checkbox" name="channel" value="shop" checked><span><i class="icon shop-icon" aria-hidden="true"></i>商品頁</span></label>
+                  <label class="choice"><input type="checkbox" name="channel" value="instagram" checked><span><i class="icon camera" aria-hidden="true"></i>Instagram</span></label>
+                  <label class="choice"><input type="checkbox" name="channel" value="line" checked><span><i class="icon chat" aria-hidden="true"></i>LINE</span></label>
+                </div>
+              </fieldset>
+              <p class="input-message" id="input-message" role="alert" hidden></p>
+              <button class="button button-primary submit-button" type="submit"><span class="spark" aria-hidden="true">✦</span> 產生文案 <span class="button-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </form>
+
+          <section class="panel preview-panel" aria-labelledby="preview-title">
+            <div class="panel-header">
+              <span class="panel-icon" aria-hidden="true"><i class="icon paper"></i></span>
+              <h3 id="preview-title" tabindex="-1">文案預覽</h3>
+              <span class="output-state" id="output-state" hidden></span>
+            </div>
+            <div class="preview-body">
+              <div class="draft-tabs" id="draft-tabs" role="tablist" aria-label="草稿渠道" hidden></div>
+              <div class="draft-result" id="draft-result" role="tabpanel" hidden>
+                <label class="sr-only" for="draft-text">編輯文案</label>
+                <textarea class="draft-text" id="draft-text" spellcheck="false"></textarea>
+              </div>
+              <div class="empty-preview" id="empty-preview">
+                <span class="panel-icon" aria-hidden="true"><i class="icon paper"></i></span>
+                <strong>這裡會顯示你的文案</strong>
+                <p>填寫商品資訊，或載入範例試寫。</p>
+              </div>
+              <div class="preview-footer" id="preview-footer" hidden>
+                <span id="draft-count" class="draft-count"></span>
+                <button class="button button-outline" type="button" id="download-drafts"><i class="icon download" aria-hidden="true"></i> 匯出 .txt</button>
+                <button class="button button-copy" type="button" id="copy-draft"><i class="icon copy" aria-hidden="true"></i> 複製文案</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="studio-note"><i class="icon shield" aria-hidden="true"></i> 使用繁中模板。草稿存於此瀏覽器，送出前可直接在預覽中修改。</p>
+      </div>
+    </section>
+
+    <section class="examples-section shell" id="examples" aria-labelledby="examples-title">
+      <div class="section-heading">
+        <div><h2 id="examples-title">從範例開始</h2><p>載入一組資料，看看各渠道的文案怎麼寫。</p></div>
+      </div>
+      <div class="examples-grid">
+        <button class="example-card" type="button" data-example="candle">
+          <span class="example-icon example-candle" aria-hidden="true">✦</span>
+          <span><small>居家生活</small><strong>晨霧・雪松香氛蠟燭</strong></span>
+          <span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="example-card" type="button" data-example="coffee">
+          <span class="example-icon example-coffee" aria-hidden="true">☕︎</span>
+          <span><small>食品飲品</small><strong>晨光・衣索比亞日曬咖啡豆</strong></span>
+          <span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="example-card" type="button" data-example="ceramic">
+          <span class="example-icon example-ceramic" aria-hidden="true">◈</span>
+          <span><small>手作工藝</small><strong>月白・手作陶杯</strong></span>
+          <span class="example-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><h2 id="pricing-title">價格方案</h2><p>單件上架免費試寫。Pro 方案規劃中。</p></div>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>免費版</h3>
+            <p class="price">NT$<strong>0</strong></p>
+            <ul>
+              <li>單件商品，三種渠道草稿</li>
+              <li>三種文案語氣</li>
+              <li>編輯、複製與文字匯出</li>
+            </ul>
+            <a class="button button-outline" href="#workspace">開始試寫 <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="price-card price-pro">
+            <div class="price-heading"><h3>Pro</h3><span>規劃中</span></div>
+            <p class="price">NT$<strong>299</strong><span>／月 · 測試定價</span></p>
+            <ul>
+              <li>批次處理多件商品</li>
+              <li>儲存品牌用詞與語氣設定</li>
+              <li>依渠道批次匯出</li>
+            </ul>
+            <button class="button button-primary" type="button" id="open-pro">查看規劃 <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#top" aria-label="上架所，回到頂端">
+        <span class="brand-mark" aria-hidden="true"><i class="icon bag"></i></span>
+        <span>上架所<span class="brand-en">LISTING STUDIO</span></span>
+      </a>
+      <span>給台灣小店的繁中上架工作台</span>
+      <a href="#top">回到頂端 ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="pro-dialog" id="pro-dialog" aria-labelledby="pro-title">
+    <form method="dialog">
+      <div class="dialog-heading">
+        <h2 id="pro-title">Pro 方案規劃</h2>
+        <button class="plain-button" aria-label="關閉">✕</button>
+      </div>
+      <p>預計以 NT$299／月測試收費。Pro 目前尚未開放訂閱。</p>
+      <dl>
+        <dt>批次上架</dt><dd>一次輸入多件商品，依商品檢閱草稿。</dd>
+        <dt>品牌語氣</dt><dd>保留慣用詞、避用詞和常用語氣設定。</dd>
+        <dt>渠道匯出</dt><dd>把同一渠道的多件商品文案一起下載。</dd>
+      </dl>
+      <button class="button button-primary" value="workspace">回工作台 <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-atomic="true"></div>
+  <noscript><p class="noscript">請啟用 JavaScript，才能在此瀏覽器產生與編輯文案。</p></noscript>
+
+  <script>
+(() => {
+  "use strict";
+
+  const examples = {
+    candle: {
+      name: "晨霧・雪松香氛蠟燭",
+      category: "居家生活",
+      features: "香調：雪松與白麝香\n材質：大豆蠟\n淨重：120 g",
+      tone: "warm",
+    },
+    coffee: {
+      name: "晨光・衣索比亞日曬咖啡豆",
+      category: "食品飲品",
+      features: "產地：衣索比亞\n處理法：日曬\n烘焙度：淺焙\n淨重：200 g",
+      tone: "warm",
+    },
+    ceramic: {
+      name: "月白・手作陶杯",
+      category: "手作工藝",
+      features: "材質：陶土\n釉色：月白\n容量：約 280 mL",
+      tone: "warm",
+    },
+  };
+
+  const channelsById = {
+    shop: "商品頁",
+    instagram: "Instagram",
+    line: "LINE 官方帳號",
+  };
+
+  const tones = {
+    warm: {
+      shopHeading: "一起看看商品細節",
+      shopClosing: "如果有想先確認的細節，歡迎聊聊。",
+      instagramOpening: (name) => `今天想和你分享「${name}」。`,
+      instagramClosing: "哪個細節讓你最想多認識一點？歡迎留言聊聊。",
+      lineOpening: (name) => `嗨！今天想和你分享「${name}」。`,
+      lineClosing: "有想問的細節嗎？直接回覆這則訊息就可以。",
+    },
+    clean: {
+      shopHeading: "商品特色",
+      shopClosing: "商品相關問題歡迎詢問。",
+      instagramOpening: (name) => `商品介紹｜${name}`,
+      instagramClosing: "更多商品資訊，歡迎私訊詢問。",
+      lineOpening: (name) => `商品資訊｜${name}`,
+      lineClosing: "如需詳細資訊，請回覆這則訊息。",
+    },
+    sales: {
+      shopHeading: "選購重點",
+      shopClosing: "有興趣入手？歡迎詢問訂購方式與商品規格。",
+      instagramOpening: (name) => `「${name}」值得加入你的選購清單嗎？一起看看。`,
+      instagramClosing: "想入手？私訊我們詢問訂購方式。",
+      lineOpening: (name) => `正在考慮入手「${name}」？先把商品重點整理給你。`,
+      lineClosing: "想訂購就回覆「我想了解」，我們會提供訂購資訊。",
+    },
+  };
+
+  function normalizeText(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function featureLines(value) {
+    const lines = (Array.isArray(value) ? value : [value])
+      .flatMap((item) => normalizeText(item).split(/\r\n?|\n/))
+      .map((line) => line.trim().replace(/^(?:[-*]+\s+|[•・●▪◦]+\s*|\d+[.、)]\s+)/u, "").trim())
+      .filter(Boolean);
+
+    return [...new Set(lines)];
+  }
+
+  function hashtags(name, category) {
+    const tags = [name, category]
+      .map((value) => value.replace(/[^\p{L}\p{N}_]/gu, ""))
+      .filter(Boolean)
+      .map((value) => `#${value}`);
+
+    return [...new Set(tags)].join(" ");
+  }
+
+  function generate({ name, category, features, tone, channels } = {}) {
+    const product = normalizeText(name);
+    if (!product || !Array.isArray(channels)) return [];
+
+    const grouping = normalizeText(category);
+    const facts = featureLines(features);
+    const voice = Object.hasOwn(tones, tone) ? tones[tone] : tones.clean;
+    const render = {
+      shop: () => [
+        product,
+        grouping && `商品分類｜${grouping}`,
+        facts.length && [voice.shopHeading, ...facts.map((fact) => `・${fact}`)].join("\n"),
+        voice.shopClosing,
+      ],
+      instagram: () => [
+        voice.instagramOpening(product),
+        facts.map((fact) => `✦ ${fact}`).join("\n"),
+        voice.instagramClosing,
+        hashtags(product, grouping),
+      ],
+      line: () => [
+        voice.lineOpening(product),
+        facts.map((fact) => `・${fact}`).join("\n"),
+        voice.lineClosing,
+      ],
+    };
+
+    return [...new Set(channels)]
+      .filter((channel) => Object.hasOwn(channelsById, channel))
+      .map((channel) => ({
+        channel,
+        title: channelsById[channel],
+        text: render[channel]().filter(Boolean).join("\n\n"),
+      }));
+  }
+
+  window.ListingContent = { generate, examples };
+})();
+  </script>
+
+  <script>
+(() => {
+  "use strict";
+
+  const { generate, examples } = window.ListingContent;
+  const get = (id) => document.getElementById(id);
+  const storageKey = "listing-studio.workspace.v1";
+  const workspace = get("workspace");
+  const form = get("product-form");
+  const nameField = get("product-name");
+  const categoryField = get("category");
+  const featuresField = get("features");
+  const toneFields = [...form.elements.tone];
+  const channelFields = [...form.elements.channel];
+  const inputMessage = get("input-message");
+  const outputState = get("output-state");
+  const tabs = get("draft-tabs");
+  const result = get("draft-result");
+  const draftText = get("draft-text");
+  const emptyPreview = get("empty-preview");
+  const previewFooter = get("preview-footer");
+  const draftCount = get("draft-count");
+  const toast = get("toast");
+  const dialog = get("pro-dialog");
+  const channelIds = channelFields.map((field) => field.value);
+  const channelLabels = { shop: "商品頁", instagram: "Instagram", line: "LINE" };
+  const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("zh-TW") : null;
+
+  let drafts = [];
+  let activeChannel = "";
+  let generatedFrom = null;
+  let exampleDrafts = false;
+  let toastTimeout;
+  let backdropPointerDown = false;
+
+  function readInput() {
+    return {
+      name: nameField.value,
+      category: categoryField.value,
+      features: featuresField.value,
+      tone: toneFields.find((field) => field.checked)?.value ?? "warm",
+      channels: channelFields.filter((field) => field.checked).map((field) => field.value),
+    };
+  }
+
+  function setInput(input) {
+    nameField.value = typeof input.name === "string" ? input.name.slice(0, nameField.maxLength) : "";
+    categoryField.value = typeof input.category === "string" ? input.category : "";
+    featuresField.value = typeof input.features === "string" ? input.features.slice(0, featuresField.maxLength) : "";
+
+    const tone = toneFields.some((field) => field.value === input.tone) ? input.tone : "warm";
+    for (const field of toneFields) field.checked = field.value === tone;
+
+    const channels = Array.isArray(input.channels) ? input.channels : channelIds;
+    for (const field of channelFields) field.checked = channels.includes(field.value);
+  }
+
+  function signature(input) {
+    return JSON.stringify({
+      ...input,
+      name: input.name.trim(),
+      features: input.features.trim(),
+    });
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify({
+        input: readInput(),
+        drafts,
+        activeChannel,
+        generatedFrom,
+        exampleDrafts,
+      }));
+    } catch {
+      // 瀏覽器限制儲存時，仍可編輯及匯出目前的草稿。
+    }
+  }
+
+  function restore() {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(storageKey));
+      if (!saved?.input || !Array.isArray(saved.drafts)) return false;
+
+      setInput(saved.input);
+      drafts = saved.drafts.filter((draft) => (
+        draft && channelIds.includes(draft.channel)
+        && typeof draft.title === "string" && typeof draft.text === "string"
+      ));
+      activeChannel = saved.activeChannel;
+      generatedFrom = typeof saved.generatedFrom === "string" ? saved.generatedFrom : null;
+      exampleDrafts = saved.exampleDrafts === true;
+      renderDrafts();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function announce(message) {
+    window.clearTimeout(toastTimeout);
+    toast.textContent = message;
+    toastTimeout = window.setTimeout(() => {
+      toast.textContent = "";
+    }, 4200);
+  }
+
+  function clearError() {
+    for (const field of form.querySelectorAll('[aria-invalid="true"]')) {
+      field.removeAttribute("aria-invalid");
+    }
+    inputMessage.hidden = true;
+    inputMessage.textContent = "";
+  }
+
+  function showError(field, message) {
+    field.setAttribute("aria-invalid", "true");
+    inputMessage.hidden = false;
+    inputMessage.textContent = message;
+    field.focus();
+  }
+
+  function currentDraft() {
+    return drafts.find((draft) => draft.channel === activeChannel);
+  }
+
+  function updateCount() {
+    const text = draftText.value;
+    const count = segmenter ? [...segmenter.segment(text)].length : [...text].length;
+    draftCount.textContent = `${count.toLocaleString("zh-TW")} 字`;
+  }
+
+  function updateOutputState() {
+    outputState.hidden = drafts.length === 0;
+    if (outputState.hidden) return;
+
+    if (generatedFrom !== signature(readInput())) {
+      outputState.dataset.state = "stale";
+      outputState.textContent = "資料已變更";
+    } else if (exampleDrafts) {
+      outputState.dataset.state = "example";
+      outputState.textContent = "範例草稿";
+    } else {
+      outputState.dataset.state = "ready";
+      outputState.textContent = "草稿已就緒";
+    }
+  }
+
+  function selectDraft(channel, focusTab = false) {
+    activeChannel = channel;
+    const draft = currentDraft();
+
+    for (const tab of tabs.children) {
+      const active = tab.dataset.channel === channel;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute("aria-selected", String(active));
+      if (active && focusTab) tab.focus();
+    }
+
+    result.setAttribute("aria-labelledby", `draft-tab-${channel}`);
+    draftText.value = draft.text;
+    draftText.scrollTop = 0;
+    draftText.setSelectionRange(0, 0);
+    updateCount();
+  }
+
+  function renderDrafts() {
+    const hasDrafts = drafts.length > 0;
+    tabs.hidden = result.hidden = previewFooter.hidden = !hasDrafts;
+    emptyPreview.hidden = hasDrafts;
+    updateOutputState();
+
+    tabs.replaceChildren();
+    if (!hasDrafts) {
+      result.removeAttribute("aria-labelledby");
+      draftText.value = "";
+      draftCount.textContent = "";
+      return;
+    }
+
+    for (const draft of drafts) {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.id = `draft-tab-${draft.channel}`;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", result.id);
+      tab.dataset.channel = draft.channel;
+      tab.textContent = channelLabels[draft.channel];
+      tabs.append(tab);
+    }
+
+    selectDraft(currentDraft()?.channel ?? drafts[0].channel);
+  }
+
+  function generateDrafts(input, fromExample = false) {
+    drafts = generate(input);
+    activeChannel = drafts[0]?.channel ?? "";
+    generatedFrom = signature(input);
+    exampleDrafts = fromExample;
+    renderDrafts();
+    save();
+  }
+
+  function loadExample(key) {
+    setInput({ ...examples[key], channels: channelIds });
+    clearError();
+    generateDrafts(readInput(), true);
+  }
+
+  function focusWorkspace() {
+    workspace.scrollIntoView({ block: "start" });
+    nameField.focus({ preventScroll: true });
+  }
+
+  get("load-sample").addEventListener("click", () => {
+    loadExample("candle");
+    nameField.focus({ preventScroll: true });
+    announce("已載入範例與文案草稿。");
+  });
+
+  for (const button of document.querySelectorAll("[data-example]")) {
+    button.addEventListener("click", () => {
+      loadExample(button.dataset.example);
+      focusWorkspace();
+      announce("已載入範例與文案草稿。");
+    });
+  }
+
+  get("reset-form").addEventListener("click", () => {
+    form.reset();
+    drafts = [];
+    activeChannel = "";
+    generatedFrom = null;
+    exampleDrafts = false;
+    clearError();
+    renderDrafts();
+    save();
+    nameField.focus({ preventScroll: true });
+    announce("已清空商品資料與草稿。");
+  });
+
+  channelFields[0].setAttribute("aria-describedby", inputMessage.id);
+
+  form.addEventListener("input", () => {
+    clearError();
+    updateOutputState();
+    save();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    clearError();
+
+    const input = readInput();
+    if (!input.name.trim()) return showError(nameField, "請輸入商品名稱。");
+    if (!input.features.trim()) return showError(featuresField, "請輸入至少一項商品特色。");
+    if (!input.channels.length) return showError(channelFields[0], "請選擇至少一個發布渠道。");
+
+    generateDrafts(input);
+    get("preview-title").focus();
+    announce(`已產生 ${drafts.length} 份文案草稿。`);
+  });
+
+  tabs.addEventListener("click", (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (!tab) return;
+    selectDraft(tab.dataset.channel);
+    save();
+  });
+
+  tabs.addEventListener("keydown", (event) => {
+    const index = drafts.findIndex((draft) => draft.channel === event.target.dataset.channel);
+    if (index < 0) return;
+
+    let nextIndex;
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (index + 1) % drafts.length;
+        break;
+      case "ArrowLeft":
+        nextIndex = (index - 1 + drafts.length) % drafts.length;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = drafts.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    selectDraft(drafts[nextIndex].channel, true);
+    save();
+  });
+
+  draftText.addEventListener("input", () => {
+    currentDraft().text = draftText.value;
+    updateCount();
+    save();
+  });
+
+  get("copy-draft").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    const text = draftText.value;
+
+    if (!text.trim()) {
+      announce("這份草稿目前沒有文字。");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(text);
+      announce("已複製目前的文案。");
+      return;
+    } catch {
+      // 部分瀏覽器限制剪貼簿存取，改用選取文字的方式。
+    }
+
+    if (draftText.value !== text) return;
+
+    const { selectionStart, selectionEnd, selectionDirection } = draftText;
+    draftText.focus({ preventScroll: true });
+    draftText.select();
+
+    try {
+      if (document.execCommand("copy")) {
+        draftText.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+        button.focus({ preventScroll: true });
+        announce("已複製目前的文案。");
+        return;
+      }
+    } catch {
+      // 保留選取範圍，方便手動複製。
+    }
+
+    announce("文案已選取。請按 Ctrl+C 或 ⌘C 複製。");
+  });
+
+  get("download-drafts").addEventListener("click", () => {
+    const content = drafts.map((draft) => `【${draft.title}】\n${draft.text}`).join("\n\n");
+    const blob = new Blob(["\uFEFF", content.replace(/\r?\n/g, "\r\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "上架所-文案草稿.txt";
+    document.body.append(link);
+    link.click();
+    link.remove();
+
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    announce(`已準備匯出 ${drafts.length} 份文案草稿。`);
+  });
+
+  function clickedBackdrop(event) {
+    if (event.target !== dialog) return false;
+
+    const bounds = dialog.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX > bounds.right
+      || event.clientY < bounds.top || event.clientY > bounds.bottom;
+  }
+
+  get("open-pro").addEventListener("click", () => {
+    dialog.returnValue = "";
+    dialog.showModal();
+  });
+
+  dialog.addEventListener("pointerdown", (event) => {
+    backdropPointerDown = clickedBackdrop(event);
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (backdropPointerDown && clickedBackdrop(event)) dialog.close();
+    backdropPointerDown = false;
+  });
+
+  dialog.addEventListener("close", () => {
+    if (dialog.returnValue === "workspace") focusWorkspace();
+  });
+
+  if (!restore()) loadExample("candle");
+})();
+  </script>
+</body>
+</html>
